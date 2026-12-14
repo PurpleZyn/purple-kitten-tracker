@@ -36,5 +36,8 @@
       "header_image": "assets/headers/header-elimination-2026.png"
     }
   ],
-  "history_header_image": "assets/headers/header-battle-history.png"
+  "history_header_image": "assets/headers/header-battle-history.png",
+  "history_intro_banners": [
+    "assets/Purple_Rogue_Assembly_chain_banner.png"
+  ]
 }
