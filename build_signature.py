@@ -329,6 +329,15 @@ def build_signature():
         else None
     )
 
+    # Optional standalone archive banners, before the first dated section.
+    # A missing optional asset must not break scheduled signature updates.
+    history_intro_cards = []
+    for path in cfg.get("history_intro_banners", []):
+        if not resolve_path(path).is_file():
+            print(f"WARNING: Optional archive banner not found: {path}")
+            continue
+        history_intro_cards.append(make_banner_card(open_image(path), card_width))
+
     history = []
     for section in cfg.get("sections", []):
         history.append(
@@ -372,6 +381,9 @@ def build_signature():
         height += card.height + identity_gap
 
     height += before_history + (history_header.height if history_header else header_height) + 18
+
+    for card in history_intro_cards:
+        height += card.height + normal_gap
 
     for section in history:
         height += (section["header"].height if section["header"] else header_height) + after_header
@@ -427,6 +439,10 @@ def build_signature():
             wide=True,
         )
     y += 18
+
+    for card in history_intro_cards:
+        paste_with_shadow(canvas, card, x, y)
+        y += card.height + normal_gap
 
     for section in history:
         if section["header"]:
